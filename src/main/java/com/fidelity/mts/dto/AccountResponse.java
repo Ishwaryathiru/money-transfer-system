@@ -10,6 +10,7 @@ public class AccountResponse {
     private String holderName;
     private BigDecimal balance;
     private AccountStatus status;
+    private Long rewardPoints;
 
     // getters and setters
 
@@ -43,5 +44,13 @@ public class AccountResponse {
 
     public void setStatus(AccountStatus status) {
         this.status = status;
+    }
+
+    public Long getRewardPoints() {
+        return rewardPoints;
+    }
+
+    public void setRewardPoints(Long rewardPoints) {
+        this.rewardPoints = rewardPoints;
     }
 }

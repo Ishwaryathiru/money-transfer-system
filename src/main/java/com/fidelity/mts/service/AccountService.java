@@ -33,6 +33,7 @@ public class AccountService {
         response.setHolderName(account.getHolderName());
         response.setBalance(account.getBalance());
         response.setStatus(account.getStatus());
+        response.setRewardPoints(account.getRewardPoints());
         return response;
     }
 

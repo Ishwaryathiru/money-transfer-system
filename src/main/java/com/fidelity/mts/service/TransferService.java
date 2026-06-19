@@ -22,11 +22,14 @@ public class TransferService {
 
     private final AccountRepository accountRepository;
     private final TransactionLogRepository transactionLogRepository;
+    private final RewardService rewardService;
 
     public TransferService(AccountRepository accountRepository,
-                          TransactionLogRepository transactionLogRepository) {
+                          TransactionLogRepository transactionLogRepository,
+                          RewardService rewardService) {
         this.accountRepository = accountRepository;
         this.transactionLogRepository = transactionLogRepository;
+        this.rewardService = rewardService;
     }
 
     public TransferResponse transfer(TransferRequest request) {
@@ -97,6 +100,14 @@ public class TransferService {
                 request.getIdempotencyKey()
         );
         transactionLogRepository.save(transactionLog);
+
+        // Grant rewards if transaction is eligible
+        try {
+            rewardService.grantReward(transactionLog);
+        } catch (Exception e) {
+            // Log reward error but don't fail the transfer
+            System.err.println("Error granting rewards: " + e.getMessage());
+        }
 
         // Build response
         TransferResponse response = new TransferResponse();

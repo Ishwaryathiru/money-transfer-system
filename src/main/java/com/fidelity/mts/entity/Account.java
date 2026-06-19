@@ -20,6 +20,9 @@ public class Account {
     private AccountStatus status;
     private Long version;
     private LocalDateTime lastUpdated;
+    
+    @Column(nullable = false, columnDefinition = "BIGINT DEFAULT 0")
+    private Long rewardPoints = 0L;
 
     public Long getId() {
         return id;
@@ -86,5 +89,16 @@ public class Account {
         return status == AccountStatus.ACTIVE;
     }
 
+    public Long getRewardPoints() {
+        return rewardPoints;
+    }
+
+    public void setRewardPoints(Long rewardPoints) {
+        this.rewardPoints = rewardPoints;
+    }
+
+    public void addRewardPoints(Long points) {
+        this.rewardPoints += points;
+    }
 
 }
